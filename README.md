@@ -29,23 +29,24 @@ Audit, 2 Dec 2026: Penrose inequality 0 files in Physlib, 0 in Mathlib. ADM mass
 
 ## What Lean has checked
 
-Nine named theorems, all inside the axiom allowlist. Each one depends on exactly these axioms: propext, Classical.choice, Quot.sound.
+Nine proved theorems, all inside the axiom allowlist. Each one depends on exactly these axioms: propext, Classical.choice, Quot.sound.
 
 - `mass_lower_bound` in [lean/PenroseInequality.lean](lean/PenroseInequality.lean): the mass lower bound in squared form, A / (16 * pi) <= M^2.
 - `hawkingMass_nonneg` in [lean/PenroseInequality.lean](lean/PenroseInequality.lean): the Hawking mass is nonnegative.
 - `hawkingMass_sq` in [lean/PenroseInequality.lean](lean/PenroseInequality.lean): the Hawking mass squared is A / (16 * pi).
-- `hawkingMass_le` in [lean/PenroseInequality.lean](lean/PenroseInequality.lean): the Penrose inequality as the bound mH <= M, for nonnegative mass.
+- `hawkingMass_le` in [lean/PenroseInequality.lean](lean/PenroseInequality.lean): the inequality gives mH <= M, for nonnegative mass. One direction only.
 - `areaRadius_sq` in [lean/PenroseInequality.lean](lean/PenroseInequality.lean): the areal radius squared is A / (4 * pi).
 - `penrose_in_radius_form` in [lean/PenroseInequality.lean](lean/PenroseInequality.lean): the areal radius is at most 2 * M, for nonnegative mass.
 - `schwarzschild_area` in [lean/PenroseInequality.lean](lean/PenroseInequality.lean): the Schwarzschild data has horizon area 16 * pi * M^2.
-- `schwarzschild_saturates` in [lean/PenroseInequality.lean](lean/PenroseInequality.lean): Schwarzschild saturates the inequality, equality holds.
+- `schwarzschild_saturates` in [lean/PenroseInequality.lean](lean/PenroseInequality.lean): the theorem proves the inequality for Schwarzschild data. Equality is the separate theorem `schwarzschild_area`.
 - `zero_mass_no_horizon` in [lean/PenroseInequality.lean](lean/PenroseInequality.lean): zero ADM mass forces zero horizon area, under the inequality.
 
-Three statements sit in the same file, stated and not proved:
+Two statements sit in the same file, stated and not proved:
 
-- `PenroseInequality`: the inequality for one data set, A <= 16 * pi * M^2.
-- `RiemannianPenroseStatement`: the Riemannian Penrose inequality, Huisken and Ilmanen 2001, Bray 2001.
+- `RiemannianPenroseStatement`: a recorded schema form of the Riemannian Penrose inequality, Huisken and Ilmanen 2001, Bray 2001. Its `Admissible` parameter stands for asymptotically flat with nonnegative scalar curvature. Tying it to real manifolds is the GAP step.
 - `SpacetimePenroseStatement`: the spacetime Penrose inequality, the statement class of PC-000023.
+
+`PenroseInequality` is the predicate the statements use: the inequality for one data set, A <= 16 * pi * M^2.
 
 Lean exits 0, no sorry, no admit.
 

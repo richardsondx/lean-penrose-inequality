@@ -58,26 +58,30 @@ A <= 16 * pi * M^2. -/
 def PenroseInequality (d : PenroseData) : Prop :=
   d.horizonArea ≤ 16 * Real.pi * d.admMass ^ 2
 
-/-- The Riemannian Penrose inequality, as a statement.
-`Admissible d` records that the data comes from an asymptotically
-flat 3-manifold with nonnegative scalar curvature, with outermost
-minimal surface of the recorded area. This file does not prove
-this statement. Source: Huisken and Ilmanen, The inverse mean
-curvature flow and the Riemannian Penrose inequality, J.
-Differential Geom. 59 (2001); Bray, Proof of the Riemannian
-Penrose inequality using the positive mass theorem, J.
-Differential Geom. 59 (2001). -/
+/-- The Riemannian Penrose inequality, as a recorded schema form.
+`Admissible` is a parameter. It stands for asymptotically flat
+with nonnegative scalar curvature. Nothing in this file ties the
+parameter to real manifolds. Tying it to real manifolds is the
+GAP step. This file does not prove this statement. Source:
+Huisken and Ilmanen, The inverse mean curvature flow and the
+Riemannian Penrose inequality, J. Differential Geom. 59 (2001);
+Bray, Proof of the Riemannian Penrose inequality using the
+positive mass theorem, J. Differential Geom. 59 (2001). -/
 def RiemannianPenroseStatement (Admissible : PenroseData → Prop) :
     Prop :=
   ∀ d : PenroseData, Admissible d → PenroseInequality d
 
-/-- The spacetime Penrose inequality, as a statement. This is
-the statement class of Commons PC-000023. `SpacetimeAdmissible d`
-records that the data comes from an asymptotically flat initial
-data set that obeys the dominant energy condition, with apparent
-horizon of the recorded area. This file does not prove this
-statement. The general case is open. Source: Penrose,
-Naked singularities, Ann. New York Acad. Sci. 224 (1973). -/
+/-- The spacetime Penrose inequality, as a recorded statement.
+This is the statement class of Commons PC-000023.
+`SpacetimeAdmissible` is a parameter. It stands for an
+asymptotically flat initial data set that obeys the dominant
+energy condition. The recorded form bounds the recorded apparent
+horizon area. The standard spacetime form bounds the least area
+needed to enclose the outermost apparent horizon. The recorded
+form is therefore stronger. It is not the standard claim. This
+file does not prove this statement. The general case is open.
+Source: Penrose, Naked singularities, Ann. New York Acad. Sci.
+224 (1973). -/
 def SpacetimePenroseStatement
     (SpacetimeAdmissible : PenroseData → Prop) : Prop :=
   ∀ d : PenroseData, SpacetimeAdmissible d → PenroseInequality d
@@ -111,8 +115,8 @@ theorem hawkingMass_sq (d : PenroseData) :
   unfold hawkingMass
   exact Real.sq_sqrt (div_nonneg d.area_nonneg (by positivity))
 
-/-- Second consequence: the Penrose inequality is the bound
-mH <= M, for nonnegative mass. -/
+/-- Second consequence: the inequality gives mH <= M, for
+nonnegative mass. This is one direction only. -/
 theorem hawkingMass_le (d : PenroseData) (h : PenroseInequality d)
     (hM : 0 ≤ d.admMass) : hawkingMass d ≤ d.admMass := by
   unfold hawkingMass
@@ -164,9 +168,9 @@ theorem schwarzschild_area (M : ℝ) (hM : 0 ≤ M) :
       = 16 * Real.pi * M ^ 2 :=
   rfl
 
-/-- Schwarzschild saturates the Penrose inequality: equality
-holds. This is the equality case of the Riemannian theorem.
-The rigidity statement, that equality forces Schwarzschild, is
+/-- This theorem proves the inequality for Schwarzschild data.
+Equality is the separate theorem `schwarzschild_area`. The
+rigidity statement, that equality forces Schwarzschild, is
 GAP item G5. -/
 theorem schwarzschild_saturates (M : ℝ) (hM : 0 ≤ M) :
     PenroseInequality (schwarzschildData M hM) :=
